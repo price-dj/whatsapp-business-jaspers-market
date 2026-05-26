@@ -7,6 +7,8 @@
 
 "use strict";
 
+const config = require("./config");
+
 module.exports = Object.freeze({
   // Expected messages from the user
   USER_START_MESSAGE: "Tap send to get started",
@@ -24,5 +26,11 @@ module.exports = Object.freeze({
   // Reply Button IDs
   REPLY_INTERACTIVE_MEDIA_ID: "reply-interactive-with-media",
   REPLY_MEDIA_CAROUSEL_ID: "reply-media-card-carousel",
-  REPLY_OFFER_ID: "reply-offer"
+  REPLY_OFFER_ID: "reply-offer",
+
+  // WhatsApp Media IDs (run scripts/upload-media.js to generate these)
+  GROCERIES_IMAGE_MEDIA_ID: config.groceriesImageMediaId,
+  SALAD_BOWL_IMAGE_MEDIA_ID: config.saladBowlImageMediaId,
+  SHEET_PAN_DINNER_IMAGE_MEDIA_ID: config.sheetPanDinnerImageMediaId,
+  STRAWBERRIES_IMAGE_MEDIA_ID: config.strawberriesImageMediaId,
 });

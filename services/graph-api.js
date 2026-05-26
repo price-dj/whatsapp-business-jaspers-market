@@ -73,7 +73,7 @@ module.exports = class GraphApi {
   }
 
   static async messageWithUtilityTemplate(messageId, senderPhoneNumberId, recipientPhoneNumber, options) {
-    const { templateName, locale, imageLink } = options;
+    const { templateName, locale, imageMediaId } = options;
     const requestBody = {
       messaging_product: "whatsapp",
       recipient_type: "individual",
@@ -91,7 +91,7 @@ module.exports = class GraphApi {
               {
                 "type": "image",
                 "image": {
-                  "link": imageLink
+                  "id": imageMediaId
                 }
               }
             ]
@@ -105,7 +105,7 @@ module.exports = class GraphApi {
 
   static async messageWithLimitedTimeOfferTemplate(messageId, senderPhoneNumberId, recipientPhoneNumber, options) {
 
-    const { templateName, locale, imageLink, offerCode } = options;
+    const { templateName, locale, imageMediaId, offerCode } = options;
 
     const currentTime = new Date();
     const futureTime = new Date(currentTime.getTime() + (48 * 60 * 60 * 1000));
@@ -127,7 +127,7 @@ module.exports = class GraphApi {
               {
                 "type": "image",
                 "image": {
-                  "link": imageLink
+                  "id": imageMediaId
                 }
               }
             ]
@@ -162,7 +162,7 @@ module.exports = class GraphApi {
   }
 
   static async messageWithMediaCardCarousel(messageId, senderPhoneNumberId, recipientPhoneNumber, options) {
-    const { templateName, locale, imageLinks } = options;
+    const { templateName, locale, imageMediaIds } = options;
     const requestBody = {
       "messaging_product": "whatsapp",
       "recipient_type": "individual",
@@ -176,7 +176,7 @@ module.exports = class GraphApi {
         "components": [
           {
             "type": "carousel",
-            "cards": imageLinks.map((imageLink, idx) => ({
+            "cards": imageMediaIds.map((imageMediaId, idx) => ({
               "card_index": idx,
               "components": [
                 {
@@ -185,7 +185,7 @@ module.exports = class GraphApi {
                     {
                       "type": "image",
                       "image": {
-                        "link": imageLink
+                        "id": imageMediaId
                       }
                     }
                   ]

@@ -25,6 +25,12 @@ module.exports = Object.freeze({
   accessToken: process.env.ACCESS_TOKEN,
   verifyToken: process.env.VERIFY_TOKEN,
 
+  // WhatsApp Media IDs (populated by running scripts/upload-media.js)
+  groceriesImageMediaId: process.env.GROCERIES_IMAGE_MEDIA_ID,
+  saladBowlImageMediaId: process.env.SALAD_BOWL_IMAGE_MEDIA_ID,
+  sheetPanDinnerImageMediaId: process.env.SHEET_PAN_DINNER_IMAGE_MEDIA_ID,
+  strawberriesImageMediaId: process.env.STRAWBERRIES_IMAGE_MEDIA_ID,
+
   // Server configuration
   port: process.env.PORT || 8080,
   redisHost: process.env.REDIS_HOST || "localhost",

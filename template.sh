@@ -5,10 +5,11 @@
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree.
 
-APPTOKEN="<APP_TOKEN>"
-APPID="<APP_ID>"
-WABAID="<WABA_ID>"
-APIVERSION="<CLOUD_API_VERSION>"
+source "$(dirname "$0")/.env"
+
+APPID="${APP_ID}"
+WABAID="853502260444095"
+APIVERSION="v22.0"
 
 echo "Downloading image assets from Meta"
 mkdir public
@@ -23,13 +24,13 @@ for image in "groceries" "salad_bowl" "sheet_pan_dinner" "strawberries"; do
 
     file_length=$(stat -f%z "public/$image.jpg")
 
-    response=$(curl -s -X POST "https://graph.facebook.com/${APIVERSION}/${APPID}/uploads?file_name=${image}.jpg&file_length=${file_length}&file_type=image/jpg&access_token=${APPTOKEN}")
+    response=$(curl -s -X POST "https://graph.facebook.com/${APIVERSION}/${APPID}/uploads?file_name=${image}.jpg&file_length=${file_length}&file_type=image/jpg&access_token=${ACCESS_TOKEN}")
 
     upload_session_id=$(echo "$response" | jq -r '.id')
     echo "Upload session id: $upload_session_id"
 
     upload_response=$(curl -s -X POST "https://graph.facebook.com/${APIVERSION}/${upload_session_id}" \
-        --header "Authorization: OAuth ${APPTOKEN}" \
+        --header "Authorization: OAuth ${ACCESS_TOKEN}" \
         --header "file_offset: 0" \
         --data-binary @"public/${image}.jpg")
     echo "Upload response: $upload_response"
@@ -42,7 +43,7 @@ done
 
 echo "Creating interactive media template"
 curl -X POST "https://graph.facebook.com/${APIVERSION}/${WABAID}/message_templates" \
-  -H "Authorization: Bearer ${APPTOKEN}" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "grocery_delivery_utility",
@@ -60,7 +61,7 @@ curl -X POST "https://graph.facebook.com/${APIVERSION}/${WABAID}/message_templat
       },
       {
         "type": "body",
-        "text": "Free delivery for all online orders with Jasper’s Market"
+        "text": "Free delivery for all online orders with Jasper'\''s Market"
       },
       {
         "type": "footer",
@@ -82,7 +83,7 @@ echo
 
 echo "Creating recipe media carousel template..."
 curl -X POST "https://graph.facebook.com/${APIVERSION}/${WABAID}/message_templates" \
-  -H "Authorization: Bearer ${APPTOKEN}" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "recipe_media_carousel",
@@ -158,7 +159,7 @@ echo
 
 echo "Creating strawberries limited offer template..."
 curl -X POST "https://graph.facebook.com/${APIVERSION}/${WABAID}/message_templates" \
-  -H "Authorization: Bearer ${APPTOKEN}" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "strawberries_limited_offer",
